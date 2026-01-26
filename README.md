@@ -1,9 +1,7 @@
 # EzoCalculatrice
-
 Calculatrice par chaîne de caractères en Java avec traitement des opérations mathématiques complexes et respect de la priorité des opérateurs.
 
 ## Fonctionnalités
-
 - Opérations : `+`, `-`, `*`, `/`, `^`
 - Fonction : `sqrt()`
 - Nombres décimaux (point ou virgule comme séparateur)
@@ -28,20 +26,20 @@ java -jar target/EzoCalculatrice-1.0.0.jar
 Le projet suit une architecture en couches avec séparation des responsabilités :
 ```
 com.ezo.calculatrice/
-├── Calculatrice.java          # Classe principale
+├── Calculatrice.java              # Classe principale
 ├── exception/
 │   └── CalculatriceException.java # Gestion des erreurs
 ├── decoupeur/
-│   ├── Unite.java                # Unité
-│   ├── TypeUnite.java            # Types d'unités
-│   └── Decoupeur.java            # Découpage de l'expression
+│   ├── Unite.java                 # Unité
+│   ├── TypeUnite.java             # Types d'unités
+│   └── Decoupeur.java             # Découpage de l'expression
 ├── parser/
-│   └── Parser.java               # Analyse syntaxique
+│   └── Parser.java                # Analyse syntaxique
 └── expression/
-    ├── Expression.java           # Interface
-    ├── ExpressionNombre.java     # Constante
-    ├── ExpressionBinaire.java    # Opération binaire
-    └── ExpressionUnaire.java     # Fonction unaire
+    ├── Expression.java            # Interface
+    ├── ExpressionNombre.java      # Constante
+    ├── ExpressionBinaire.java     # Opération binaire
+    └── ExpressionUnaire.java      # Fonction unaire
 ```
 
 ## Flux de traitement
@@ -56,7 +54,6 @@ Expression.evaluer() → Résultat numérique
 ```
 
 ## Tests
-
 Le programme inclut des tests complets pour :
 - Opérations de base
 - Priorité des opérateurs
@@ -65,7 +62,6 @@ Le programme inclut des tests complets pour :
 - Gestion d'erreurs
 
 ## Prérequis
-
 - Java 21+
 - Maven 3.9+
 
