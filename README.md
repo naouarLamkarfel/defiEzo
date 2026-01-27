@@ -41,43 +41,43 @@ découpage lexical → parsing → arbre d’expressions → évaluation.
 ## Architecture du projet
 Le projet suit une architecture en couches avec séparation des responsabilités :
 
-src/
-├── main/
-│   └── java/
-│       └── com/ezo/calculatrice/
-│           ├── Calculatrice.java               # Classe principale
-│           ├── exception/
-│           │   └── CalculatriceException.java
-│           ├── decoupeur/
-│           │   ├── Decoupeur.java             # Analyse lexicale
-│           │   ├── Unite.java
-│           │   └── TypeUnite.java
-│           ├── parser/
-│           │   └── Parser.java                # Analyse syntaxique
-│           └── expression/
-│               ├── Expression.java
-│               ├── ExpressionNombre.java
-│               ├── ExpressionBinaire.java
-│               └── ExpressionUnaire.java
-└── test/
-    └── java/
-        └── com/ezo/calculatrice/
-            └── CalculatriceTest.java          # Tests unitaires
+	src/
+	├── main/
+	│   └── java/
+	│       └── com/ezo/calculatrice/
+	│           ├── Calculatrice.java				# Classe principale
+	│           ├── exception/
+	│           │   └── CalculatriceException.java	# Exception
+	│           ├── decoupeur/
+	│           │   ├── Decoupeur.java				# Analyse lexicale
+	│           │   ├── Unite.java
+	│           │   └── TypeUnite.java
+	│           ├── parser/
+	│           │   └── Parser.java					# Analyse syntaxique
+	│           └── expression/
+	│               ├── Expression.java				# Interface	
+	│               ├── ExpressionNombre.java		# Constante
+	│               ├── ExpressionBinaire.java		# Opération binaire
+	│               └── ExpressionUnaire.java		# Fonction uniaire
+	└── test/
+		 └── java/
+       	 └── com/ezo/calculatrice/
+          	  └── CalculatriceTest.java			# Tests unitaires
 ---
 
 ## Flux de traitement
 
-Expression textuelle
-↓
-Découpeur (unites)
-↓
-Parser (analyse syntaxique)
-↓
-Arbre d'expressions
-↓
-Évaluation récursive
-↓
-Résultat numérique
+	Expression textuelle
+	↓
+	Découpeur (unités lexicales)
+	↓
+	Parser (analyse syntaxique)
+	↓
+	Arbre d'expressions
+	↓
+	Évaluation récursive
+	↓
+	Résultat numérique
 
 ## Compilation et exécution
 ```bash
@@ -113,8 +113,6 @@ mvn test
 
 ## Choix techniques
 
-###Séparation Découpeur / Parser
-
 Le projet est volontairement découpé en deux étapes distinctes :
 
 - **Découpeur (analyse lexicale)**
@@ -132,8 +130,8 @@ Ce choix améliore :
 
 - Utilisation d’un parser qui gère la priorité
 - Gestion naturelle :
-	- de la priorité des opérateurs
-	- de l’associativité droite pour la puissance (^)
+		- de la priorité des opérateurs
+		- de l’associativité droite pour la puissance (^)
 	
 ## Gestion des erreurs
 
@@ -144,5 +142,5 @@ Ce choix améliore :
 
 Ce projet a été réalisé dans le cadre d’un **défi technique** visant à concevoir une calculatrice capable d’analyser et d’évaluer des expressions mathématiques sous forme de chaînes de caractères, tout en respectant la priorité des opérateurs, l’associativité et la gestion des erreurs.
 
-**Auteur** : Naouar Lamkarfel
+**Auteur** : Naouar Lamkarfel  
 **Langage** : Java
