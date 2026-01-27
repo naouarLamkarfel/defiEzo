@@ -45,26 +45,24 @@ src/
 ├── main/
 │   └── java/
 │       └── com/ezo/calculatrice/
-│           ├── Calculatrice.java				# Classe principale
+│           ├── Calculatrice.java               # Classe principale
 │           ├── exception/
 │           │   └── CalculatriceException.java
 │           ├── decoupeur/
-│           │   ├── Decoupeur.java				# Analyse lexicale
+│           │   ├── Decoupeur.java             # Analyse lexicale
 │           │   ├── Unite.java
 │           │   └── TypeUnite.java
 │           ├── parser/
-│           │   └── Parser.java					# Analyse syntaxique
+│           │   └── Parser.java                # Analyse syntaxique
 │           └── expression/
 │               ├── Expression.java
 │               ├── ExpressionNombre.java
 │               ├── ExpressionBinaire.java
 │               └── ExpressionUnaire.java
-│
 └── test/
     └── java/
         └── com/ezo/calculatrice/
-            └── CalculatriceTest.java			# Tests unitaires
-
+            └── CalculatriceTest.java          # Tests unitaires
 ---
 
 ## Flux de traitement
