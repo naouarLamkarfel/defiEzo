@@ -34,7 +34,6 @@ public class Calculatrice {
             return String.valueOf((long) resultat);
         }
         
-        // Arrondir à 2 décimales pour les nombres à virgule
         return String.format("%.2f", resultat);
     }
     
@@ -65,11 +64,7 @@ public class Calculatrice {
         System.out.println("\n=== TESTS NOMBRES INVALIDES ===\n");
 
         String[] testsNombresInvalides = {
-            "2..5",      // Deux points
-            "...",       // Que des points
-            "2. .5",     // Deux nombres avec points
-            "2.3.4",     // Plusieurs points
-            "."          // Point seul
+            "2..5", "...", "2. .5", "2.3.4", "2.", "."
         };
 
         tester(calc, testsNombresInvalides);
@@ -77,10 +72,7 @@ public class Calculatrice {
         System.out.println("\n=== TESTS ERREURS AVEC VIRGULE ===\n");
 
         tester(calc, new String[] {
-            "2,,5",             // Double virgule
-            "2,3,4",            // Deux virgules
-            ",5",               // Virgule au début (devient ".5" - valide ou pas selon ta validation)
-            "2,56845698",               // Virgule à la fin
+            "2,,5", "2,3,4", ",5", "2,",
         });
     }
     

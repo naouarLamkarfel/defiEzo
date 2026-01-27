@@ -17,14 +17,22 @@ public class Parser {
         this.decoupeur = decoupeur;
     }
     
+    /**
+     * Point d'entrée du Parser
+     * Lance l'analyse complète de l'expression et valide sa syntaxe.
+     */
     public Expression parser() throws CalculatriceException {
-        uniteCourante = decoupeur.prochaineUnite();
+    	// Lecture de la première unité
+    	uniteCourante = decoupeur.prochaineUnite();
+    	// Analyse complète de l'expression en respectant les priorités
         Expression resultat = parserExpression(0);
         
+        // Vérifie qu'il ne reste aucun caractère non consommé
         if (uniteCourante.getType() != TypeUnite.FIN) {
             throw new CalculatriceException("Expression invalide : caractères inattendus");
         }
         
+        // Retourne l'arbre d'expression construit
         return resultat;
     }
     
@@ -32,14 +40,18 @@ public class Parser {
      * Parse une expression en respectant la priorité des opérateurs.
      */
     private Expression parserExpression(int prioriteMin) throws CalculatriceException {
-        Expression gauche = parserPrimaire();
+    	// Parse l'expression de base : nombre, fonction, parenthèses, ou signe unaire
+    	Expression gauche = parserPrimaire();
         
         while (estOperateur() && obtenirPriorite() >= prioriteMin) {
             String op = consommer();
+            // Détermine la priorité minimale pour l'expression de droite
+            // Gestion de l'associativité, ex: ^ est évalué de droite à gauche
             int prioriteSuivante = evaluerDeDroite(op) 
                 ? obtenirPriorite(op) 
                 : obtenirPriorite(op) + 1;
             
+            // Parse récursivement l'expression de droite
             Expression droite = parserExpression(prioriteSuivante);
             gauche = new ExpressionBinaire(gauche, op, droite);
         }
@@ -48,7 +60,7 @@ public class Parser {
     }
     
     /**
-     * Parse une expression primaire : nombre, fonction ou expression parenthésée.
+     * Parse une expression primaire : nombre, fonction ou expression entre parenthèses.
      */
     private Expression parserPrimaire() throws CalculatriceException {
         TypeUnite type = uniteCourante.getType();
@@ -122,10 +134,17 @@ public class Parser {
         }
     }
     
+    /**
+     * Indique si l'opérateur est associatif à droite.
+     */
     private boolean evaluerDeDroite(String op) {
         return op.equals("^");
     }
     
+    /**
+     * Récupère la valeur de l'unité courante
+     * Passe à la suivante
+     */
     private String consommer() throws CalculatriceException {
         String valeur = uniteCourante.getValeur();
         avancer();

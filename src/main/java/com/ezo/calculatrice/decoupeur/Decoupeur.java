@@ -18,15 +18,22 @@ public class Decoupeur {
         this.position = 0;
     }
     
+    /**
+     * Retourne la prochaine unite de l'entrée ainsi que son type 
+     */
     public Unite prochaineUnite() throws CalculatriceException {
         ignorerEspaces();
         
+        //Détecte la fin de l'entrée
         if (estFin()) {
             return new Unite(TypeUnite.FIN, "");
         }
         
+        // Lecture d'un nombre (entier ou décimal)
         char c = caractereCourant();
         
+        //Décide si le caractère courant correspond à un nombre,
+        //un opérateur, une parenthèse ou une fonction.
         if (Character.isDigit(c) || c == '.') return lireNombre();
         if (estOperateur(c)) return lireOperateur();
         if (c == '(') return lireCaractere(TypeUnite.PARENTHESE_GAUCHE);
@@ -36,22 +43,33 @@ public class Decoupeur {
         throw new CalculatriceException("Caractère invalide : '" + c + "' à la position " + position);
     }
     
+    /**
+     * Lit un nombre (entier ou décimal) à partir de l'entrée.
+     * Accepte les formats : 2, 2.5, .5
+     */
     private Unite lireNombre() throws CalculatriceException {
         StringBuilder nombre = new StringBuilder();
         
+        // Lire tous les chiffres et le point décimal
         while (!estFin() && (Character.isDigit(caractereCourant()) || caractereCourant() == '.')) {
             nombre.append(suivant());
         }
         
+        // Vérifie qu'il n'y a pas un autre nombre juste après (ex: "1 2")
         verifierPasDeuxNombresConsecutifs();
+        // Vérifie que le format du nombre est valide
         validerFormatNombre(nombre.toString());
         
         return new Unite(TypeUnite.NOMBRE, nombre.toString());
     }
     
+    /**
+     * Lit le nom d'une fonction mathématique (ex: sqrt).
+     */
     private Unite lireFonction() {
         StringBuilder fonction = new StringBuilder();
         
+        // Lecture de toutes les lettres consécutives
         while (!estFin() && Character.isLetter(caractereCourant())) {
             fonction.append(suivant());
         }
@@ -59,34 +77,47 @@ public class Decoupeur {
         return new Unite(TypeUnite.FONCTION, fonction.toString());
     }
     
+    /**
+     * Lit un opérateur simple (+, -, *, /, ^) et retourne une unité 
+     * correspondante.
+     */
     private Unite lireOperateur() {
         return new Unite(TypeUnite.OPERATEUR, String.valueOf(suivant()));
     }
     
+    /**
+     * Lit un caractère spécifique (parenthèse ouvrante ou fermante)
+     * et retourne une unité correspondante.
+     */
     private Unite lireCaractere(TypeUnite type) {
         return new Unite(type, String.valueOf(suivant()));
     }
     
     /**
-     * Détecte l'erreur "1 3" (deux nombres séparés par des espaces).
+     * Vérifie qu'il n'y a pas deux nombres consécutifs sans opérateur entre eux.
+     * Exemple : "1 2" est invalide.
      */
     private void verifierPasDeuxNombresConsecutifs() throws CalculatriceException {
-        int positionSauvegardee = position;
+    	// Sauvegarde la position actuelle pour revenir après la vérification
+    	int positionSauvegardee = position;
+    	// Ignore les espaces pour ne pas confondre "1 2" avec "1 + 2"
         ignorerEspaces();
         
+        // Erreur si le caractère courant est un chiffre ou un point
         if (!estFin() && (Character.isDigit(caractereCourant()) || caractereCourant() == '.')) {
             throw new CalculatriceException(
                 "Deux nombres consécutifs détectés (position " + positionSauvegardee + "). Opérateur manquant ?"
             );
         }
         
+        // Retourne à la position initiale
         position = positionSauvegardee;
     }
     
     /**
      * Vérifie qu'un nombre est bien formaté.
-     * Exemples valides : "2", "2.5", ".5", "0.5"
-     * Exemples invalides : "2.", "..", ".", "2.3.4"
+     * Exemples valides : "2.", "2.5", ".5", "0.5"
+     * Exemples invalides : "..", ".", "2.3.4"
      */
     private void validerFormatNombre(String nombre) throws CalculatriceException {
         // Compter les points décimaux
@@ -104,15 +135,7 @@ public class Decoupeur {
             );
         }
         
-        /*
-        if (nombre.endsWith(".")) {
-            throw new CalculatriceException(
-                "Nombre invalide : '" + nombre + "' ne peut pas se terminer par un point"
-            );
-        }
-        */
-        
-        // Vérification finale : peut-on parser ce nombre ?
+        // Parser le nombre
         try {
             Double.parseDouble(nombre);
         } catch (NumberFormatException e) {
